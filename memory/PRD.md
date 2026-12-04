@@ -31,5 +31,11 @@ Leitores interessados em marcas, negócios, mercado e tecnologia; equipe editori
 - Botões de compartilhar (WhatsApp, LinkedIn, copiar link) no topo e no fim de cada matéria
 - Domínio canônico: https://bwedemarcas.com.br (informado pelo usuário)
 
+## Implemented (2026-12-04, iteração 3)
+- Backend: POST /api/views/{slug} (leitor único por navegador via visitor_id no localStorage, coleção article_views) e GET /api/most-read?days=7
+- Contador "N leitores" na linha de meta de cada matéria (não nos cards)
+- "Mais lidas da semana" (3, exclui a atual; completa com recentes se faltar dado) no fim da matéria
+- Prévia por matéria: /og/<slug>.jpg (foto + título + marca), gerada por `python3 scripts/make_article_og.py` — rodar de novo ao adicionar/editar matérias
+
 ## Next tasks
 Painel editorial para publicar matérias reais.

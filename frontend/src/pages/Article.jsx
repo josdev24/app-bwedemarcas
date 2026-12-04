@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Users } from "lucide-react";
+import { MostRead } from "../components/MostRead";
+import { registerView } from "../lib/views";
 import { MaskedLines, Reveal } from "../components/MaskedLines";
 import { NewsGrid } from "../components/NewsCard";
 import { Seo, SITE, SITE_NAME } from "../components/Seo";
@@ -14,7 +17,7 @@ const articleLd = (a) => ({
   "@type": "NewsArticle",
   headline: a.title,
   description: a.subtitle,
-  image: [shareImage(a.image)],
+  image: [`${SITE}/og/${a.slug}.jpg`, shareImage(a.image)],
   datePublished: isoDate(a.date),
   articleSection: categoryLabel(a.category),
   inLanguage: "pt-BR",
@@ -30,6 +33,14 @@ export default function Article() {
   const a = findArticle(slug);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  const [readers, setReaders] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    setReaders(null);
+    if (a) registerView(a.slug).then((n) => { if (alive) setReaders(n); });
+    return () => { alive = false; };
+  }, [a]);
   if (!a) return <Navigate to="/" replace />;
   const related = ARTICLES.filter((x) => x.slug !== a.slug).sort((x) => (x.category === a.category ? -1 : 1)).slice(0, 3);
 
@@ -39,7 +50,7 @@ export default function Article() {
         title={`${a.title} | ${SITE_NAME}`}
         description={clip(`${a.subtitle} ${a.body[0]}`)}
         path={`/materia/${a.slug}`}
-        image={shareImage(a.image)}
+        image={`${SITE}/og/${a.slug}.jpg`}
         type="article"
         jsonLd={articleLd(a)}
       />
@@ -59,6 +70,12 @@ export default function Article() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-3" data-testid="article-meta">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
               <span className="text-ink">{a.author}</span><span>{a.date}</span><span>{a.read} de leitura</span>
+              {readers !== null && (
+                <span className="flex items-center gap-1.5 text-ink" data-testid="article-readers">
+                  <Users className="h-3.5 w-3.5 text-brand" strokeWidth={2} />
+                  {readers.toLocaleString("pt-BR")} {readers === 1 ? "leitor" : "leitores"}
+                </span>
+              )}
             </div>
             <ShareButtons title={a.title} idPrefix="share-top" />
           </motion.div>
@@ -84,6 +101,7 @@ export default function Article() {
             <ShareButtons title={a.title} idPrefix="share-bottom" />
           </Reveal>
         </div>
+        <MostRead current={a.slug} refreshKey={readers} />
       </article>
 
       <section className="wrap mt-28 border-t border-slate-200 pt-16" data-testid="related-section">

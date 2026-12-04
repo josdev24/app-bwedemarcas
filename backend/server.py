@@ -1,6 +1,6 @@
 import asyncio
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
+from fastapi import FastAPI, APIRouter, Query, Path as ApiPath
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,7 +11,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 
 ROOT_DIR = Path(__file__).parent
@@ -27,6 +27,10 @@ INDEXES: dict[str, list[IndexModel]] = {
     "status_checks": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
         IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
+    ],
+    "article_views": [
+        IndexModel([("slug", ASCENDING), ("visitor_id", ASCENDING)], name="slug_visitor", unique=True),
+        IndexModel([("last_seen", DESCENDING)], name="last_seen_desc"),
     ],
 }
 
@@ -85,6 +89,41 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+SLUG = r"^[a-z0-9-]{3,120}$"
+
+
+class ViewIn(BaseModel):
+    visitor_id: str = Field(pattern=r"^[A-Za-z0-9-]{8,64}$")
+
+
+class Readers(BaseModel):
+    slug: str
+    readers: int
+
+
+@api_router.post("/views/{slug}", response_model=Readers)
+async def register_view(body: ViewIn, slug: str = ApiPath(pattern=SLUG)):
+    now = datetime.now(timezone.utc)
+    await db.article_views.update_one(
+        {"slug": slug, "visitor_id": body.visitor_id},
+        {"$set": {"last_seen": now}, "$setOnInsert": {"first_seen": now}},
+        upsert=True,
+    )
+    return Readers(slug=slug, readers=await db.article_views.count_documents({"slug": slug}))
+
+
+@api_router.get("/most-read", response_model=List[Readers])
+async def most_read(days: int = Query(7, ge=1, le=90), limit: int = Query(4, ge=1, le=20)):
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    rows = await db.article_views.aggregate([
+        {"$match": {"last_seen": {"$gte": since}}},
+        {"$group": {"_id": "$slug", "readers": {"$sum": 1}}},
+        {"$sort": {"readers": -1, "_id": 1}},
+        {"$limit": limit},
+    ]).to_list(limit)
+    return [Readers(slug=r["_id"], readers=r["readers"]) for r in rows]
+
 
 # Include the router in the main app
 app.include_router(api_router)
