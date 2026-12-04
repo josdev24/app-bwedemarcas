@@ -1,0 +1,189 @@
+{
+  "project_name": "Bwé de Marcas (bwedemarcas.com.br)",
+  "brand_parent": "GemeasLab (gemeaslab.com.br)",
+  "app_type": "editorial news portal",
+  "archetype": "Swiss Minimalist Editorial + High-Tech Brand Studio (Authority, Clarity, Elevated Typography)",
+  "design_intent": "Minimalismo editorial elegante para um portal brasileiro focado em marcas, negócios e mercado com lente tecnológica. Alto respiro (white space generoso), tipografia sem serifa contemporânea e precisa, zero poluição visual, rigor geométrico suíço e acabamentos sutis da paleta GemeasLab.",
+  "theme_strategy": {
+    "default_mode": "light",
+    "theme_toggle_supported": true,
+    "rationale": "Portais editoriais de referência (Bloomberg, Monocle, The Verge, Wallpaper) priorizam fundos claros limpos para leitura textual prolongada, com suporte a modo escuro profundo para consumo noturno focado em tech."
+  },
+  "typography": {
+    "font_family_headlines": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "font_family_body": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_meta_mono": "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace",
+    "rules": {
+      "no_inter_for_hero_headings": true,
+      "headline_tracking": "tracking-tight sm:tracking-tighter",
+      "h1_hero_size": "text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08]",
+      "h2_section_size": "text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight",
+      "h3_card_size": "text-xl sm:text-2xl font-medium leading-snug",
+      "h4_card_title": "text-lg sm:text-xl font-semibold leading-snug tracking-tight",
+      "body_text": "text-base leading-relaxed text-slate-600 dark:text-slate-300",
+      "overline_tag": "text-xs font-semibold uppercase tracking-[0.2em]"
+    }
+  },
+  "color_palette": {
+    "tokens": {
+      "navy_gemeas": "#0A1F44",
+      "primary_blue": "#2563EB",
+      "cyan_gemeas": "#00C2FF",
+      "violet_gemeas": "#6D5EF7",
+      "pure_white": "#FFFFFF",
+      "editorial_paper": "#F8FAFC",
+      "soft_border_light": "#E2E8F0",
+      "slate_muted": "#64748B",
+      "dark_bg": "#070E1C",
+      "dark_surface": "#0C172E",
+      "dark_border": "#1E2C4A"
+    },
+    "semantic_usage": {
+      "header_bg": "bg-white/85 dark:bg-[#070E1C]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80",
+      "hero_accent": "text-[#2563EB] dark:text-[#00C2FF]",
+      "category_pill": "bg-slate-100 dark:bg-slate-800/80 text-[#0A1F44] dark:text-white hover:bg-[#2563EB] hover:text-white dark:hover:bg-[#00C2FF] dark:hover:text-[#0A1F44]",
+      "card_border": "border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700",
+      "article_lead": "text-slate-900 dark:text-slate-100 font-normal leading-relaxed text-xl"
+    }
+  },
+  "visual_enhancers": {
+    "header_clarity": "Solid glass with saturation boost (backdrop-blur-xl backdrop-saturate-150) and fine 1px bottom border. Never fully transparent.",
+    "masked_headline_reveal": "Framer Motion overflow-hidden container with child motion.span translating from y: '100%' to y: '0%' with easeInOut cubic-bezier(0.16, 1, 0.3, 1).",
+    "editorial_ticker": "Subtle 24px/28px high editorial ticker showing market beats (e.g. 'IBOVESPA TECH', 'BRAND VALUATION INDEX', 'NOVO REBRANDING') with slow smooth horizontal drift.",
+    "hero_image_parallax": "Subtle Framer Motion useScroll + useTransform translating hero photo by -15px to +15px, wrapped in overflow-hidden rounded-none or max rounded-sm.",
+    "brand_mark_favicon": "Geometric SVG monogram mark combining letter B with dynamic intersecting arcs in GemeasLab Blue (#2563EB) & Cyan (#00C2FF)."
+  },
+  "layout_architecture": {
+    "container_max_w": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "header": {
+      "height": "h-20",
+      "components": [
+        "Brand Logo 'Bwé de Marcas' with small superscript dot and 'por GemeasLab' subtitle",
+        "Navigation categories: 'Marcas', 'Negócios', 'Mercado'",
+        "Live Search Trigger with CMD+K shortcut badge and Lucide Search icon",
+        "Theme Toggle switch (light/dark)"
+      ]
+    },
+    "hero_lead_story": {
+      "structure": "Asymmetric editorial showcase: 1 massive lead story with high-resolution editorial imagery, category pill, 1-line punchy subtitle, reading time, author, and date. Optical contrast with ample negative space (py-12 to py-16)."
+    },
+    "category_filter_bar": {
+      "structure": "Clean horizontal pill filter: 'Todas', 'Marcas', 'Negócios', 'Mercado' with active state indicator and count badges."
+    },
+    "news_grid": {
+      "columns": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10",
+      "card_specs": "Minimalist card strictly composed of: (1) High-res 16:10 or 3:2 Photo with subtle zoom hover, (2) Category tag in uppercase mono/sans tracking-widest, (3) Modern bold headline, (4) Reading time and relative publication date. No sidebars, no pop-up noise, no intrusive widgets."
+    },
+    "article_detail_page": {
+      "route_handling": "State or React Router view: full editorial reading experience with sticky progress bar, back navigation button, rich lead paragraph, blockquote in GemeasLab Blue border, embedded high-res photo, related stories, and share actions."
+    },
+    "search_overlay": {
+      "type": "Modal dialog or full-screen command palette (Cmdk/Dialog) with instant filtering across title, category, and excerpts, keyboard navigable."
+    },
+    "footer": {
+      "specs": "Minimalist footer with py-16 py-20, 'Bwé de Marcas', credit 'Um produto GemeasLab', links: 'Sobre', 'Manifesto', 'Privacidade', 'Contato', and newsletter input with 1-click subscription toast via sonner."
+    }
+  },
+  "image_urls": [
+    {
+      "category": "hero_lead",
+      "url": "https://images.unsplash.com/photo-1548248823-ce16a73b6d49?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHx0ZWNobm9sb2d5JTIwYnVzaW5lc3MlMjBicmFuZGluZyUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTYzODMyMDR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract architectural curves and blue sky symbolizing future brand positioning and corporate evolution",
+      "recommended_use": "Hero featured article on major brand architectural repositioning in tech"
+    },
+    {
+      "category": "grid_article_1_marcas",
+      "url": "https://images.unsplash.com/photo-1560461396-ec0ef7bb29dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMGRlc2lnbiUyMHRlY2h8ZW58MHx8fHwxNzk2MzgzMjAzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Minimalist tech workstation with color palette and design system documentation on display",
+      "recommended_use": "Marcas: The evolution of digital design systems in Brazilian tech unicorns"
+    },
+    {
+      "category": "grid_article_2_negocios",
+      "url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjB0ZWNoJTIwb2ZmaWNlfGVufDB8fHx8MTc5NjM4MzIwNHww&ixlib=rb-4.1.0&q=85",
+      "description": "Clean glass-partitioned modern corporate hallway representing transparency in venture capital",
+      "recommended_use": "Negócios: Fusões e aquisições que redefiniram o ecossistema corporativo em 2026"
+    },
+    {
+      "category": "grid_article_3_mercado",
+      "url": "https://images.unsplash.com/photo-1452717602770-b78d1b2115e1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHw0fHx0ZWNobm9sb2d5JTIwYnVzaW5lc3MlMjBicmFuZGluZyUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTYzODMyMDR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Geometric geodesic sphere reflecting tech scale and global market convergence",
+      "recommended_use": "Mercado: Como a inteligência artificial generativa remodelou os investimentos em marketing de marca"
+    },
+    {
+      "category": "grid_article_4_marcas",
+      "url": "https://images.unsplash.com/photo-1534670007418-fbb7f6cf32c3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMGRlc2lnbiUyMHRlY2h8ZW58MHx8fHwxNzk2MzgzMjAzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Change by Design book and creative technology instruments on curated desk",
+      "recommended_use": "Marcas: O fim do branding estático e o nascimento de marcas adaptativas"
+    },
+    {
+      "category": "grid_article_5_negocios",
+      "url": "https://images.unsplash.com/photo-1606857521015-7f9fcf423740?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjB0ZWNoJTIwb2ZmaWNlfGVufDB8fHx8MTc5NjM4MzIwNHww&ixlib=rb-4.1.0&q=85",
+      "description": "Collaborative tech office team working in natural ambient light",
+      "recommended_use": "Negócios: Cultura organizacional como principal ativo de retenção e valor patrimonial"
+    },
+    {
+      "category": "grid_article_6_mercado",
+      "url": "https://images.unsplash.com/photo-1541462608143-67571c6738dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMGRlc2lnbiUyMHRlY2h8ZW58MHx8fHwxNzk2MzgzMjAzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Curated workspace with sleek modern computing hardware and wireframe prototypes",
+      "recommended_use": "Mercado: As tendências de hardware e plataformas imersivas que ditarão a década"
+    }
+  ],
+  "motion_specifications": {
+    "library": "framer-motion",
+    "headline_reveal": {
+      "initial": { "y": "100%", "opacity": 0 },
+      "animate": { "y": 0, "opacity": 1 },
+      "transition": { "duration": 0.8, "ease": [0.16, 1, 0.3, 1] }
+    },
+    "stagger_cards": {
+      "container": {
+        "hidden": { "opacity": 0 },
+        "show": { "opacity": 1, "transition": { "staggerChildren": 0.08 } }
+      },
+      "card_item": {
+        "hidden": { "opacity": 0, "y": 24 },
+        "show": { "opacity": 1, "y": 0, "transition": { "duration": 0.5, "ease": [0.25, 0.1, 0.25, 1] } }
+      }
+    },
+    "hover_effects": {
+      "card_image": "transition-transform duration-500 ease-out group-hover:scale-105",
+      "card_title": "transition-colors duration-200 group-hover:text-[#2563EB] dark:group-hover:text-[#00C2FF]"
+    }
+  },
+  "accessibility_and_testing": {
+    "data_testids": {
+      "header": "portal-header",
+      "logo": "portal-logo-link",
+      "nav_marcas": "nav-link-marcas",
+      "nav_negocios": "nav-link-negocios",
+      "nav_mercado": "nav-link-mercado",
+      "search_button": "header-search-trigger",
+      "theme_toggle": "header-theme-toggle",
+      "hero_article": "hero-featured-article",
+      "hero_title": "hero-article-title",
+      "hero_category": "hero-article-category",
+      "category_filter_all": "filter-btn-all",
+      "category_filter_marcas": "filter-btn-marcas",
+      "category_filter_negocios": "filter-btn-negocios",
+      "category_filter_mercado": "filter-btn-mercado",
+      "news_grid": "news-articles-grid",
+      "article_card": "article-card",
+      "article_detail_view": "article-detail-container",
+      "back_to_home_btn": "back-to-home-button",
+      "search_dialog": "search-modal-dialog",
+      "search_input": "search-input-field",
+      "footer": "portal-footer",
+      "newsletter_input": "footer-newsletter-input",
+      "newsletter_submit": "footer-newsletter-submit"
+    },
+    "wcag_compliance": "AA rating with high contrast ratio (>4.5:1 for body copy against light #FFFFFF and dark #070E1C). Visible focus rings with 2px offset on interactive controls."
+  },
+  "instructions_to_main_agent": [
+    "Build with JavaScript (.js/.jsx) as configured in create-react-app without TSX dependencies.",
+    "Implement two primary views: Home (Hero + 3-col News Grid + Filters) and Article Detail view with smooth animated transitions between them.",
+    "Incorporate the original SVG logo mark: 'Bwé' with strong modern geometric weight, paired with 'de Marcas' and a crisp badge 'por GemeasLab'.",
+    "Keep cards ultra-clean: ONLY photo, category tag, headline, and subtle reading time metadata. Zero ads, zero clickbait widgets.",
+    "Provide interactive search dialog with real-time filtering and category selection buttons.",
+    "Use sonner for newsletter subscription feedback and article bookmarking/copy link interactions."
+  ]
+}
