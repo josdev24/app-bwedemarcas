@@ -2,6 +2,7 @@ import { useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MaskedLines } from "../components/MaskedLines";
 import { NewsGrid } from "../components/NewsCard";
+import { Seo, SITE_NAME } from "../components/Seo";
 import { ARTICLES, CATEGORIES } from "../data/articles";
 
 export default function Category() {
@@ -12,6 +13,7 @@ export default function Category() {
 
   return (
     <main className="wrap pt-16 sm:pt-24" data-testid={`category-page-${slug}`}>
+      <Seo title={`${cat.label}: notícias de ${cat.label.toLowerCase()} e tecnologia | ${SITE_NAME}`} description={`${cat.line} Acompanhe as últimas notícias de ${cat.label.toLowerCase()} no Bwe de Marcas.`} path={`/categoria/${slug}`} />
       <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-500">
         <span className="h-2 w-2 bg-brand" /> Editoria
       </p>

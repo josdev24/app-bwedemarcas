@@ -3,7 +3,25 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { MaskedLines, Reveal } from "../components/MaskedLines";
 import { NewsGrid } from "../components/NewsCard";
-import { ARTICLES, categoryLabel, findArticle } from "../data/articles";
+import { Seo, SITE, SITE_NAME } from "../components/Seo";
+import { ShareButtons } from "../components/ShareButtons";
+import { ARTICLES, categoryLabel, findArticle, isoDate, shareImage } from "../data/articles";
+
+const clip = (s, n = 158) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : s);
+
+const articleLd = (a) => ({
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: a.title,
+  description: a.subtitle,
+  image: [shareImage(a.image)],
+  datePublished: isoDate(a.date),
+  articleSection: categoryLabel(a.category),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: `${SITE}/materia/${a.slug}`,
+  author: { "@type": "Organization", name: a.author },
+  publisher: { "@type": "NewsMediaOrganization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
+});
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -17,6 +35,14 @@ export default function Article() {
 
   return (
     <main data-testid="article-page" key={slug}>
+      <Seo
+        title={`${a.title} | ${SITE_NAME}`}
+        description={clip(`${a.subtitle} ${a.body[0]}`)}
+        path={`/materia/${a.slug}`}
+        image={shareImage(a.image)}
+        type="article"
+        jsonLd={articleLd(a)}
+      />
       <motion.div style={{ scaleX }} className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-brand" data-testid="article-progress" />
       <article className="wrap pt-10 sm:pt-16">
         <div className="mx-auto max-w-4xl">
@@ -30,8 +56,11 @@ export default function Article() {
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.5 }} className="mt-7 max-w-2xl text-lg text-slate-600 md:text-xl" data-testid="article-subtitle">
             {a.subtitle}
           </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-slate-200 py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500" data-testid="article-meta">
-            <span className="text-ink">{a.author}</span><span>{a.date}</span><span>{a.read} de leitura</span>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-3" data-testid="article-meta">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
+              <span className="text-ink">{a.author}</span><span>{a.date}</span><span>{a.read} de leitura</span>
+            </div>
+            <ShareButtons title={a.title} idPrefix="share-top" />
           </motion.div>
         </div>
 
@@ -50,6 +79,10 @@ export default function Article() {
               )}
             </Reveal>
           ))}
+          <Reveal className="flex items-center justify-between gap-4 border-t border-slate-200 pt-8">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-500">Compartilhe</span>
+            <ShareButtons title={a.title} idPrefix="share-bottom" />
+          </Reveal>
         </div>
       </article>
 

@@ -23,8 +23,13 @@ Leitores interessados em marcas, negócios, mercado e tecnologia; equipe editori
 
 ## Backlog
 - P1: CMS/painel para publicar matérias (backend + login admin)
-- P1: SEO (meta por matéria, sitemap)
-- P2: Newsletter, modo escuro, compartilhamento
+- P2: Newsletter, modo escuro
+
+## Implemented (2026-12-04, iteração 2)
+- SEO: title/description/canonical/OG/Twitter por rota (componente Seo, sem dependência), JSON-LD NewsMediaOrganization + WebSite estático e NewsArticle por matéria
+- og-image.png própria 1200x630, apple-touch-icon, robots.txt (grupo de crawlers de IA), sitemap.xml, llms.txt, noscript com conteúdo
+- Botões de compartilhar (WhatsApp, LinkedIn, copiar link) no topo e no fim de cada matéria
+- Domínio canônico: https://bwedemarcas.com.br (informado pelo usuário)
 
 ## Next tasks
 Painel editorial para publicar matérias reais.

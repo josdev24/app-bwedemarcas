@@ -126,6 +126,13 @@ export const ARTICLES = [
   },
 ];
 
+const MONTHS = { jan: "01", fev: "02", mar: "03", abr: "04", mai: "05", jun: "06", jul: "07", ago: "08", set: "09", out: "10", nov: "11", dez: "12" };
+export const isoDate = (d) => {
+  const [day, mon, year] = d.split(" ");
+  return `${year}-${MONTHS[mon]}-${day}`;
+};
+export const shareImage = (url) => url.replace("w=1800", "w=1200&h=630");
+
 export const LEAD = ARTICLES.find((a) => a.lead);
 export const LATEST = ARTICLES.filter((a) => !a.lead).slice(0, 6);
 export const findArticle = (slug) => ARTICLES.find((a) => a.slug === slug);

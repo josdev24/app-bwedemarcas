@@ -1,0 +1,17 @@
+# Bwe de Marcas
+
+> Portal brasileiro de notícias sobre marcas, negócios e mercado, com foco em tecnologia. Um produto GemeasLab (https://gemeaslab.com.br).
+
+## Editorias
+- [Marcas](https://bwedemarcas.com.br/categoria/marcas): identidade, design e as histórias por trás das marcas que movem a tecnologia.
+- [Negócios](https://bwedemarcas.com.br/categoria/negocios): estratégia, gestão e as empresas que estão reinventando como se trabalha.
+- [Mercado](https://bwedemarcas.com.br/categoria/mercado): dados, consumo e as forças que definem o próximo ciclo da economia digital.
+
+## Matérias
+- [Marcas que pensam: a IA virou a nova identidade visual](https://bwedemarcas.com.br/materia/marcas-que-pensam-ia-nova-identidade-visual)
+- [Luxo digital: perfumarias apostam em vitrines 3D para vender fragrâncias pela tela](https://bwedemarcas.com.br/materia/luxo-digital-vitrines-3d)
+- [Por que startups de IA estão trocando escritórios por estúdios híbridos](https://bwedemarcas.com.br/materia/startups-ia-estudios-hibridos)
+- [Dados em tempo real redefinem como o varejo precifica seus produtos](https://bwedemarcas.com.br/materia/dados-tempo-real-varejo-precificacao)
+- [Estúdios de design viram laboratórios de produto para marcas de tecnologia](https://bwedemarcas.com.br/materia/estudios-design-laboratorios-produto)
+- [Times menores, impacto maior: a era das empresas aumentadas por agentes](https://bwedemarcas.com.br/materia/empresas-aumentadas-por-agentes)
+- [Finanças no bolso: apps disputam a atenção do investidor iniciante](https://bwedemarcas.com.br/materia/apps-financas-investidor-iniciante)
